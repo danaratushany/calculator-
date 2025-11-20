@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Calculator</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #ffd6e8, #fff1f7);
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+
+        .calc-box {
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            width: 320px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        /* כפתור ורוד */
+        .btn-pink {
+            background-color: #ff66b3;
+            color: white;
+            border: none;
+        }
+
+        .btn-pink:hover {
+            background-color: #ff4da6;
+        }
+        .main-title {
+            color: #ff4da6;
+            font-size: 42px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .love-note {
+            color: #ff66b3;
+            font-size: 18px;
+            margin-bottom: 25px;
+        }
+    </style>
+</head>
+<body>
+
+<div style="width:100%; text-align:center;">
+    <h1 class="main-title">My Pink Calculator</h1>
+    <p class="love-note">נעשה באהבה ע״י דנה רטושני</p>
+</div>
+
+<div class="calc-box">
+
+    <h1 class="text-center my-4" style="color: pink; font-size: 3rem;">
+        Calculator
+    </h1>
+
+    <form name="myform">
+        <div class="mb-3">
+            <label for="num1" class="from-label">First number:</label>
+            <input type="number" id="num1" name="num1" class="form-control"/>
+        </div>
+
+        <div class="mb-3">
+            <label for="operation" class="from-label">Operation:</label>
+            <select id="operation" class="form-select">
+                <option value="add">+</option>
+                <option value="sub">−</option>
+                <option value="mul">*</option>
+                <option value="div">/</option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label for="num2" class="form-label"> Second number:</label>
+            <input type="number" id="num2" name="num2" class="form-control"/>
+        </div>
+
+        <button type="button" id="calculateBtn" class="btn btn-pink w-100">Calculate</button>
+
+        <div class="mb-3">
+            <label for="result" class="form-label"> Result:</label>
+            <input type="text" id="result" name="result" readonly class="form-control" />
+        </div>
+
+    </form>
+
+</div>
+
+<script>
+
+    document.getElementById("calculateBtn").addEventListener("click", function () {
+        const num1 = parseInt(document.myform.num1.value, 10);
+        const num2 = parseInt(document.myform.num2.value, 10);
+        const operation = document.getElementById("operation").value;
+
+        if (!num1 || !num2) {
+            alert("Please enter both numbers!");
+            return;
+        }
+        if (operation === "div" && num2 === 0) {
+            alert("Cannot divide by zero!");
+            return;
+        }
+
+        let total;
+        if (operation === "add") total = num1 + num2;
+        else if (operation === "sub") total = num1 - num2;
+        else if (operation === "mul") total = num1 * num2;
+        else if (operation === "div") total = num1 / num2;
+
+        document.myform.result.value = total;
+    });
+</script>
+</body>
+</html>
